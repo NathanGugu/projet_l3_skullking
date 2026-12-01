@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skull King</title>
+    <link rel="stylesheet" href="skullKing.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="skullKing.js" defer></script>
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <!-- <h1>Skull King</h1>
+            <p id="status">En attente...</p> -->
+        </header>
+
+        <main>
+            <section id="ecran-acceuil">
+                <div class="acceuil-container">
+                    <h1 id="Titre">Skull King</h1>
+                    <div>
+                        <button id="btnEntrerLobby"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="ecran-lobby">
+                <div id="compte">
+                    <div id="avatar">
+                        <a href="/profil" class="avatar"><img src="./img/icone.png" alt="Mon profil" class="avatar-img"></a>    
+                    </div>
+                </div>
+                <div class="lobby-container">
+                    <div id="logo">
+                    </div>
+                    <div class="salons-box">
+                        <h3>Parties disponibles</h3>
+                        <div id="liste-salons">
+                            <p>Aucune partie en attente.</p>
+                        </div>
+                    </div>
+
+                    <aside class="profil-box">
+                        <h3>Mon Profil & Création</h3>
+                        <input type="text" id="txtPseudo" placeholder="Votre pseudo" value="">
+
+                        <div class="creation-zone">
+                            <label>Taille partie :
+                                <select id="nbJoueursInput">
+                                </select>
+                            </label>
+
+                            <div id="bot-options-solo" class="masque">
+                                <label>Difficulte Bots :
+                                    <select id="selectBotSolo">
+                                        <option value="Simple" selected>Bot Simple</option>
+                                        <option value="Medium">Bot Moyen</option>
+                                        <option value="Hard">Bot Difficile</option>
+                                        <option value="VeryHard">Bot Expert</option>
+                                        <option value="PIMC">Bot PIMC</option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <input type="checkbox" id="PiquantMode"> Mode Piquant</input>
+                            <button id="btnCreer">Créer Salon</button>
+                            <button id="btnSolo">Mode Solo</button>
+                            <button id="btnLancerSolo" class="masque">Lancer la Partie Solo</button>
+                            <button id="btnRetourLobby" class="masque">Annuler</button>
+                        </div>
+
+                        <hr>
+                        <input type="text" id="joinCode" placeholder="Code partie">
+                        <button id="btnRejoindreCode">Rejoindre par Code</button>
+                    </aside>
+                </div>
+            </section>
+
+
+
+            <section id="ecran-attente" class="masque">
+                <div class="attente-container">
+                    <h2>Salon : <span id="lbIdPartie"></span></h2>
+                    <div id="liste-joueurs-attente"></div>
+                    <div id="bot-options-multi" class="masque">
+                        <select id="selectBotMulti">
+                            <option value="Simple" selected>Bot Simple</option>
+                            <option value="Medium">Bot Moyen</option>
+                            <option value="Hard">Bot Difficile</option>
+                            <option value="VeryHard">Bot Expert</option>
+                            <option value="PIMC">Bot PIMC</option>
+                        </select>
+                        <button id="btnLancerPartie" class="btn-vert">LANCER LA PARTIE (Completer avec Bots)</button>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <section id="ecran-jeu" class="masque">
+                <div id="game-info">
+                    <h2>En jeu</h2>
+                    <div id="logs" class="masque"></div>
+
+                    <div id="panneau-scores" class="masque">
+                        <h3>Tableau de bord</h3>
+                        <table id="tableau-scores">
+                            <thead>
+                                <tr>
+                                    <th>Joueur</th>
+                                    <th>Pari</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="liste-scores-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="zone-pari" class="masque">
+                        <h3>Combien de plis allez-vous gagner ?</h3>
+                        <div id="boutons-pari-container"></div> <button id="btnValiderPari" disabled>Valider mon
+                            pari</button>
+                        <input type="hidden" id="valeurPari" value="-1">
+                    </div>
+
+                    <div id="zone-fin" class="masque">
+                        <h3>fin de la partie</h3>
+                        <div id="resultats-fin"></div>
+                        <button id="btnRetourTaverne">Retourner au menu</button>
+                    </div>
+
+                    <div id="ma-main-container"></div>
+                    <div id="zone-table"></div>
+                    <button id="btnQuitter">Quitter la partie</button>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

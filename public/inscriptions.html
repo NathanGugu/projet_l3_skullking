@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skull King</title>
+    <link rel="stylesheet" href="skullKing.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="skullKing.js" defer></script>
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <!-- <h1>Skull King</h1>
+            <p id="status">En attente...</p> -->
+        </header>
+
+        <main>
+            <section id="ecran-lobby">
+
+                <form method="post" action="/inscription" class="profil-box auth-form">
+
+                    <a href="/Connexion.html" class="btn-retour">retour</a>
+
+                    <section>
+                        <h2>Informations personnelles</h2>
+                        <p>Merci de remplir les informations suivantes</p>
+                        <table>
+                            <tr>
+                                <td>Votre Pseudo :</td>
+                                <td><input type="text" name="pseudo" value="" required></td>
+                            </tr>
+                            <tr>
+                                <td>Choisissez un mot de passe :</td>
+                                <td><input type="password" name="password" value="" placeholder="4 caractères minimum" required></td>
+                            </tr>
+                        </table>
+                    </section>
+
+                    <section>
+                        <h2>Validation</h2>
+                        <p>
+                            <input type="submit" name="btnInscription" value="S'inscrire">
+                            <input type="reset" value="Réinitialiser">
+                        </p>
+                        <p>
+                            Déjà inscrit ? <a href="./Connexion.html">Se connecter</a>
+                        </p>
+                    </section>
+                    </form>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>
